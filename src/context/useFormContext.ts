@@ -1,0 +1,10 @@
+import { useContext } from 'react';
+import { FormContext, type FormContextType } from './FormContextDef';
+
+export function useFormContext(): FormContextType {
+    const context = useContext(FormContext);
+    if (!context) {
+        throw new Error('useFormContext must be used within a FormProvider');
+    }
+    return context;
+}
